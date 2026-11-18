@@ -8,7 +8,7 @@ import { tableScroll } from "@cloudflare/nimbus-docs/markdown";
 const nimbusConfig = defineNimbusConfig({
   // Origin of the docs Worker, no trailing slash. Drives canonical URLs,
   // robots.txt, sitemap and /llms.txt links. Docs are served under `base`.
-  site: "https://laravel-cf-workersai-docs.mdick85.workers.dev",
+  site: "https://laravel-cf-workersai.meirdick.com",
   title: "laravel-cf-workersai",
   description:
     "Documentation for laravel-cf-workersai: Cloudflare Workers AI provider for the Laravel AI SDK, with Clef decisions, Clairic typed extraction and AI Gateway routing.",

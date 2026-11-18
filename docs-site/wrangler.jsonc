@@ -2,6 +2,9 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "laravel-cf-workersai-docs",
   "compatibility_date": "2026-11-02",
+  "workers_dev": true,
+  // custom domain on the same Worker: workers.dev and this host serve the same deploy
+  "routes": [{ "pattern": "laravel-cf-workersai.meirdick.com", "custom_domain": true }],
   "main": "worker.js",
   "assets": {
     "directory": "./.deploy",
