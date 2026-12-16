@@ -26,16 +26,14 @@ The default model is `@cf/deepgram/aura-2-en`. To change it, set `models.audio.d
 | `@cf/deepgram/aura-2-en` | `luna`, `asteria`, `orion`, `zeus` and others |
 | `@cf/deepgram/aura-2-es` | `carina`, `celeste`, `nestor`, `javier` and others |
 | `@cf/deepgram/aura-1` | `luna`, `angus`, `asteria`, `orion` and others |
-| `@cf/myshell-ai/melotts` | No voices. Set the language with `lang`. |
+| `@cf/myshell-ai/melotts` | Catalog: deprecated 2026-11-20. The named replacement is `@cf/deepgram/aura-2-en`, which is the package default. Not re-run on 2026-12-16. The gateway still sends `lang` when the id contains `melotts`. |
 
 Choose a voice with `voice()`. The `male()` and `female()` shortcuts pick `orion` and `luna`, or `nestor` and `carina` on the Spanish model.
 
 ```php
 Audio::of('Hello.')->voice('asteria')->generate(provider: 'workers-ai');
 
-Audio::of('Hello.')
-    ->withProviderOptions(['lang' => 'fr'])
-    ->generate(provider: 'workers-ai', model: '@cf/myshell-ai/melotts');
+Audio::of('Hola.')->voice('carina')->generate(provider: 'workers-ai', model: '@cf/deepgram/aura-2-es');
 ```
 
 `withProviderOptions()` needs `laravel/ai` 1.0 or later. On Aura models, it also accepts `encoding`, `container`, `sample_rate` and `bit_rate`. None of these models takes instructions, so `instructions()` has no effect here.
@@ -67,7 +65,7 @@ The default model is `@cf/openai/whisper-large-v3-turbo`. To change it, set `mod
 | `@cf/openai/whisper-large-v3-turbo` | Yes | No | Phrases |
 | `@cf/deepgram/nova-3` (no gateway) | Yes | Yes | One per speaker turn |
 | `@cf/openai/whisper` | No | No | Words |
-| `@cf/openai/whisper-tiny-en` | No, English only | No | Words |
+| `@cf/openai/whisper-tiny-en` | No, English only | No | Words. Catalog: deprecated 2026-11-20. The named replacement is `@cf/deepgram/nova-3`. Not re-run on 2026-12-16. |
 
 Accuracy varies, so test with your own audio. In tests on 2026-11-05 with synthetic speech, `whisper-tiny-en` heard "invoice" as "inblice", and `whisper-large-v3-turbo` once heard it as "in-place".
 

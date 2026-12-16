@@ -47,7 +47,9 @@ The package uses these models when you name none:
 | --- | --- | --- |
 | Default | `@cf/meta/llama-3.3-70b-instruct-fp8-fast` | `models.text.default` |
 | `#[UseCheapestModel]` | `@cf/meta/llama-3.2-3b-instruct` | `models.text.cheapest` |
-| `#[UseSmartestModel]` | `@cf/moonshotai/kimi-k2.6` | `models.text.smartest` |
+| `#[UseSmartestModel]` | `@cf/deepseek-ai/deepseek-v4.1-flash-1017` | `models.text.smartest` |
+
+The catalog marks `@cf/meta/llama-3.2-3b-instruct` deprecated as of 2026-11-20. A direct run on 2026-12-16 still returned HTTP 200, so it stays the cheapest default. `@cf/moonshotai/kimi-k2.6` returned HTTP 410, error 5028, the same day. `#[UseSmartestModel]` now uses `@cf/deepseek-ai/deepseek-v4.1-flash-1017`. See [Models](/guides/models/).
 
 To pick a model for one call, pass `model:`. For a whole agent, add `#[Model('@cf/...')]`. To change the defaults, use the config keys above. See [Models](/guides/models/).
 

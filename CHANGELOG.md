@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-16
+
+### Fixed
+
+- **`#[UseSmartestModel]` pointed at a retired model.** `smartestTextModel()` defaulted to `@cf/moonshotai/kimi-k2.6`. A direct run on 2026-12-16 returned HTTP 410, error 5028. The default is now `@cf/deepseek-ai/deepseek-v4.1-flash-1017`, the frontier id in Cloudflare's 2026-11-20 deprecation post. A one-word prompt the same day, with `reasoning_effort` none and `max_tokens` 16, returned "pong". Override with `models.text.smartest`. Tool calling on this id was not re-measured.
+
+### Notes
+
+- **`#[UseCheapestModel]` stays on `@cf/meta/llama-3.2-3b-instruct`.** The catalog marks that id deprecated as of 2026-11-20. A direct run on 2026-12-16 still returned HTTP 200 and the word "Pong". `@cf/google/gemma-4-26b-a4b-it`, Cloudflare's smaller replacement, returned empty content at a 64-token cap (215 characters of reasoning, `finish_reason` length). `@cf/qwen/qwen3.8-27b` was not run.
+- **Catalog deprecations, 2026-11-20, not re-run.** The model pages mark `@cf/myshell-ai/melotts`, `@cf/openai/whisper-tiny-en`, `@cf/bytedance/stable-diffusion-xl-lightning` and `@cf/zai-org/glm-5.3-flash` deprecated. The package defaults for speech, transcription and images are already the current ids: `@cf/deepgram/aura-2-en`, `@cf/openai/whisper-large-v3-turbo` and `@cf/black-forest-labs/flux-2-klein-4b`. Those three pages have no deprecation mark. `@cf/deepseek-ai/deepseek-v4.1-flash-1214` also returned "pong" on 2026-12-16. It is a newer snapshot of the same family. The package default is the id Cloudflare named, `deepseek-v4.1-flash-1017`.
+
 ## [1.3.0] - 2026-11-05
 
 Adds Cloudflare's other model types, through laravel/ai's own APIs.

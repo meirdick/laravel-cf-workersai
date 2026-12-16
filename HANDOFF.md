@@ -58,7 +58,7 @@ So the honest case for the package is the accumulation of smaller things, not on
             'text' => [
                 'default'  => '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
                 'cheapest' => '@cf/meta/llama-3.2-3b-instruct',
-                'smartest' => '@cf/moonshotai/kimi-k2.6',
+                'smartest' => '@cf/deepseek-ai/deepseek-v4.1-flash-1017',
             ],
             'embeddings' => ['default' => '@cf/baai/bge-large-en-v1.5', 'dimensions' => 1024],
         ],
@@ -67,6 +67,8 @@ So the honest case for the package is the accumulation of smaller things, not on
 ```
 
 The credential key is `key`, matching every first-party laravel/ai provider. `api_key` is accepted as a fallback for configs written against this package's own pre-0.3 docs.
+
+`models.text.smartest` was `@cf/moonshotai/kimi-k2.6` through 1.3.0. A direct run on 2026-12-16 returned HTTP 410, error 5028. The default is now `@cf/deepseek-ai/deepseek-v4.1-flash-1017`. Measurement tables below that name `kimi-k2.6` or `glm-5.3-flash` are records of those runs. The catalog marks `glm-5.3-flash` deprecated as of 2026-11-20. It was not re-run.
 
 The service provider auto-registers through package discovery. There is nothing to publish and no migration.
 
