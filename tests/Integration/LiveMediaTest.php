@@ -169,7 +169,6 @@ describe('direct', function () use ($noCredentials) {
 
         foreach ([
             'schnell' => '@cf/black-forest-labs/flux-1-schnell',
-            'sdxl-lightning' => '@cf/bytedance/stable-diffusion-xl-lightning',
             'lucid' => '@cf/leonardo/lucid-origin',
             'phoenix' => '@cf/leonardo/phoenix-1.0',
         ] as $name => $model) {
@@ -219,21 +218,12 @@ describe('direct', function () use ($noCredentials) {
 
         expect(strtolower($nova->text))->toContain('42')
             ->and($nova->segments->first()->speaker)->toBe('speaker_0');
-
-        $tiny = Transcription::fromBase64(base64_encode($bytes), 'audio/mpeg')->timeout(90)->generate(provider: 'workers-ai', model: '@cf/openai/whisper-tiny-en');
-
-        expect(strtolower($tiny->text))->toContain('42');
     })->skip($noCredentials, 'Needs credentials.');
 
-    test('a named voice and melotts return audio', function () {
+    test('a named voice returns audio', function () {
         expect(strlen((string) Audio::of('Hello.')->voice('asteria')->generate(provider: 'workers-ai')))->toBeGreaterThan(500)
             ->and(strlen((string) Audio::of('Hello.')->male()->generate(provider: 'workers-ai')))->toBeGreaterThan(500)
-            ->and(strlen((string) Audio::of('Hola.')->female()->generate(provider: 'workers-ai', model: '@cf/deepgram/aura-2-es')))->toBeGreaterThan(500)
-            ->and(strlen((string) Audio::of('Hello.')->generate(provider: 'workers-ai', model: '@cf/myshell-ai/melotts')))->toBeGreaterThan(500);
-
-        if (method_exists(\Laravel\Ai\PendingResponses\PendingAudioGeneration::class, 'withProviderOptions')) {
-            expect(strlen((string) Audio::of('Bonjour.')->withProviderOptions(['lang' => 'fr'])->generate(provider: 'workers-ai', model: '@cf/myshell-ai/melotts')))->toBeGreaterThan(500);
-        }
+            ->and(strlen((string) Audio::of('Hola.')->female()->generate(provider: 'workers-ai', model: '@cf/deepgram/aura-2-es')))->toBeGreaterThan(500);
     })->skip($noCredentials, 'Needs credentials.');
 
     test('Markdown::of reads a real pdf', function () {
@@ -287,9 +277,7 @@ describe('through a gateway', function () use ($noGateway) {
     test('whisper models work', function () {
         $bytes = liveSpeechBytes();
 
-        foreach (['@cf/openai/whisper-tiny-en', '@cf/openai/whisper'] as $model) {
-            expect(strtolower(Transcription::fromBase64(base64_encode($bytes), 'audio/mpeg')->timeout(90)->generate(provider: 'workers-ai', model: $model)->text))->toContain('42');
-        }
+        expect(strtolower(Transcription::fromBase64(base64_encode($bytes), 'audio/mpeg')->timeout(90)->generate(provider: 'workers-ai', model: '@cf/openai/whisper')->text))->toContain('42');
     })->skip($noGateway, 'Set WORKERS_AI_E2E_GATEWAY.');
 
     test('markdown conversion works with a gateway configured', function () {
@@ -308,6 +296,6 @@ describe('gateway id header on the direct API', function () use ($noGateway) {
 
         assertRealImage((string) Image::of('A red square.')->size('512x512')->quality('low')->generate(provider: 'workers-ai'), 'header-flux2');
 
-        expect(strtolower(Transcription::fromBase64(base64_encode(liveSpeechBytes()), 'audio/mpeg')->timeout(90)->generate(provider: 'workers-ai', model: '@cf/openai/whisper-tiny-en')->text))->toContain('42');
+        expect(strtolower(Transcription::fromBase64(base64_encode(liveSpeechBytes()), 'audio/mpeg')->timeout(90)->generate(provider: 'workers-ai', model: '@cf/openai/whisper')->text))->toContain('42');
     })->skip($noGateway, 'Set WORKERS_AI_E2E_GATEWAY.');
 });

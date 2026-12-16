@@ -30,7 +30,8 @@ use Tests\Fixtures\Agents\TinyBudgetAgent;
 
 const STRESS_FAST_MODEL = '@cf/meta/llama-3.2-3b-instruct';
 const STRESS_BIG_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
-const STRESS_REASONING_MODEL = '@cf/moonshotai/kimi-k2.6';
+// kimi-k2.6 returned HTTP 410, error 5028, on 2026-12-16.
+const STRESS_REASONING_MODEL = '@cf/deepseek-ai/deepseek-v4.1-flash-1017';
 // llama-3.3-70b does not emit tool calls on the /v1 endpoint (verified live
 // 2026-06-11) — tool scenarios need a function-calling-capable model.
 const STRESS_TOOL_MODEL = '@cf/meta/llama-4-scout-17b-16e-instruct';

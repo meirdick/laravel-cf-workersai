@@ -65,7 +65,7 @@ test('the gateway token admits every call', function () {
 
     $audio = authSpeech();
 
-    expect(strtolower(Transcription::fromBase64($audio, 'audio/mpeg')->timeout(90)->generate(provider: 'workers-ai', model: '@cf/openai/whisper-tiny-en')->text))->toContain('42')
+    expect(strtolower(Transcription::fromBase64($audio, 'audio/mpeg')->timeout(90)->generate(provider: 'workers-ai', model: '@cf/openai/whisper')->text))->toContain('42')
         ->and(getimagesizefromstring((string) Image::of('A red square.')->size('512x512')->quality('low')->generate(provider: 'workers-ai')))->toBeArray();
 })->skip($noAuthGateway, 'Set WORKERS_AI_E2E_AUTH_GATEWAY and WORKERS_AI_E2E_GATEWAY_TOKEN.');
 
@@ -77,7 +77,7 @@ test('json calls to the cloudflare api need only the key, with gateway or header
         expect(Extraction::of('Invoice INV-1.')->field('id', new Text)->extract()['id']->value())->toBe('INV-1')
             ->and(Reranking::of(['An apple.', 'A hammer.'])->rerank('fruit?', provider: 'workers-ai')->first()->index)->toBe(0)
             ->and(strtolower(Transcription::fromBase64(authSpeech(), 'audio/mpeg')->timeout(90)->generate(provider: 'workers-ai')->text))->toContain('42')
-            ->and(strtolower(Transcription::fromBase64(authSpeech(), 'audio/mpeg')->timeout(90)->generate(provider: 'workers-ai', model: '@cf/openai/whisper-tiny-en')->text))->toContain('42');
+            ->and(strtolower(Transcription::fromBase64(authSpeech(), 'audio/mpeg')->timeout(90)->generate(provider: 'workers-ai', model: '@cf/openai/whisper')->text))->toContain('42');
     }
 })->skip($noAuthGateway, 'Set WORKERS_AI_E2E_AUTH_GATEWAY and WORKERS_AI_E2E_GATEWAY_TOKEN.');
 

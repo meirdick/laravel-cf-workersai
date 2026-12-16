@@ -218,9 +218,13 @@ class WorkersAiProvider extends Provider implements AudioProvider, EmbeddingProv
     /**
      * The model `#[UseCheapestModel]` resolves to.
      *
-     * `@cf/meta/llama-3.1-8b-instruct` was the default through 0.6.1 and is
-     * now deprecated — Cloudflare answers `410 Model has been deprecated`
-     * (verified 2026-09-09), so every `#[UseCheapestModel]` call failed.
+     * `@cf/meta/llama-3.1-8b-instruct` was the default through 0.6.1.
+     * Cloudflare answers that id with `410 Model has been deprecated`
+     * (verified 2026-09-09). The catalog marks
+     * `@cf/meta/llama-3.2-3b-instruct` deprecated as of 2026-11-20. A direct
+     * run on 2026-12-16 still returned HTTP 200. Cloudflare's smaller
+     * replacement, `@cf/google/gemma-4-26b-a4b-it`, returned empty content
+     * at a 64-token cap the same day, so this default stays.
      * Override with `models.text.cheapest`.
      */
     public function cheapestTextModel(): string
@@ -228,9 +232,18 @@ class WorkersAiProvider extends Provider implements AudioProvider, EmbeddingProv
         return $this->config['models']['text']['cheapest'] ?? '@cf/meta/llama-3.2-3b-instruct';
     }
 
+    /**
+     * The model `#[UseSmartestModel]` resolves to.
+     *
+     * `@cf/moonshotai/kimi-k2.6` was the default through 1.3.0. A direct run
+     * on 2026-12-16 returned HTTP 410, error 5028. This id is the frontier
+     * model Cloudflare names in the 2026-11-20 deprecation post. The same
+     * day, a one-word prompt with `reasoning_effort` none and `max_tokens`
+     * 16 returned "pong". Override with `models.text.smartest`.
+     */
     public function smartestTextModel(): string
     {
-        return $this->config['models']['text']['smartest'] ?? '@cf/moonshotai/kimi-k2.6';
+        return $this->config['models']['text']['smartest'] ?? '@cf/deepseek-ai/deepseek-v4.1-flash-1017';
     }
 
     public function defaultEmbeddingsModel(): string

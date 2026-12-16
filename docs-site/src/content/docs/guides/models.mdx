@@ -43,7 +43,7 @@ Set defaults in config:
         'text' => [
             'default'  => '@cf/openai/gpt-oss-120b',
             'cheapest' => '@cf/meta/llama-3.2-3b-instruct',
-            'smartest' => '@cf/moonshotai/kimi-k2.6',
+            'smartest' => '@cf/deepseek-ai/deepseek-v4.1-flash-1017',
         ],
         'embeddings' => [
             'default'    => '@cf/baai/bge-large-en-v1.5',
@@ -62,10 +62,11 @@ These notes come from tests on one Workers AI account. Model behavior changes, s
 | `@cf/openai/gpt-oss-120b` | Reasoning stays in proportion to the prompt. Obeys `reasoning_effort`. Calls tools. A safe default for agent work. |
 | `@cf/meta/llama-3.3-70b-instruct-fp8-fast` | Package default text model. Does not call tools on the `/v1` endpoint. Stops at 256 tokens with no cap. |
 | `@cf/meta/llama-4-scout-17b-16e-instruct` | Calls tools. |
-| `@cf/zai-org/glm-5.3-flash` | Good on short inputs. Treats `reasoning_effort` as on or off. Ignores `chat_template_kwargs.thinking`. Ran 8,190 tokens in 369 seconds with no cap. Always set a cap. |
-| `@cf/zai-org/glm-4.7-flash` | Returns `content` normally. Ignores `reasoning_effort`. Took about 29 seconds on a two-sentence question. |
-| `@cf/moonshotai/kimi-k2.6` | Package "smartest" model. Reads `chat_template_kwargs.thinking`. Structured calls with thinking off returned valid JSON in about 4 seconds. With thinking on, they broke the schema and passed the 60-second timeout. |
-| `@cf/meta/llama-3.2-3b-instruct` | Package "cheapest" model. |
+| `@cf/deepseek-ai/deepseek-v4.1-flash-1017` | Package "smartest" model. Frontier id from Cloudflare's 2026-11-20 deprecation post. On 2026-12-16 a one-word prompt with `reasoning_effort` none and `max_tokens` 16 returned "pong". Tool calling was not re-measured. `@cf/deepseek-ai/deepseek-v4.1-flash-1214` also returned "pong". It is a newer snapshot. |
+| `@cf/zai-org/glm-5.3-flash` | Catalog: deprecated 2026-11-20. Past measurement: treats `reasoning_effort` as on or off, ignores `chat_template_kwargs.thinking`, and ran 8,190 tokens in 369 seconds with no cap. Not re-run on 2026-12-16. |
+| `@cf/zai-org/glm-4.7-flash` | Returns `content` normally. Ignores `reasoning_effort`. Took about 29 seconds on a two-sentence question. The model page has no deprecation mark. |
+| `@cf/moonshotai/kimi-k2.6` | Retired. It was the package "smartest" model through 1.3.0. A direct run on 2026-12-16 returned HTTP 410, error 5028. Past measurement: structured calls with thinking off returned valid JSON in about 4 seconds. With thinking on, they broke the schema and passed the 60-second timeout. |
+| `@cf/meta/llama-3.2-3b-instruct` | Package "cheapest" model. The catalog marks it deprecated as of 2026-11-20. A direct run on 2026-12-16 returned HTTP 200 and the word "Pong". `@cf/google/gemma-4-26b-a4b-it`, the smaller replacement on that post, returned empty content at a 64-token cap the same day. |
 | `@cf/baai/bge-large-en-v1.5` | Package default embedding model. |
 
 ## Model errors
@@ -76,4 +77,4 @@ These notes come from tests on one Workers AI account. Model behavior changes, s
 | `403 This account is not allowed to access` | Your plan does not include the model. `@cf/zai-org/glm-5.3` is not enabled on every account. |
 | `400 No such model` | You sent a `workers-ai/`-prefixed name to the direct API. The package throws `InvalidArgumentException` before the request. |
 
-`@cf/meta/llama-3.1-8b-instruct` is retired. It was the `#[UseCheapestModel]` default up to version 0.6.1.
+`@cf/meta/llama-3.1-8b-instruct` is retired. It was the `#[UseCheapestModel]` default up to version 0.6.1. `@cf/moonshotai/kimi-k2.6` is retired. It was the `#[UseSmartestModel]` default through version 1.3.0.
