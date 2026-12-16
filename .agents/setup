@@ -15,6 +15,14 @@ step() {
   printf '    %s took %ss\n' "$label" "$(( $(date +%s) - started ))"
 }
 
+as_root() {
+  if [ "$(id -u)" -eq 0 ]; then
+    "$@"
+  else
+    sudo -n "$@"
+  fi
+}
+
 php_ready() {
   command -v php >/dev/null 2>&1 \
     && php -r 'exit(PHP_VERSION_ID >= 80300 ? 0 : 1);' \
@@ -33,23 +41,41 @@ install_php() {
   fi
 
   export DEBIAN_FRONTEND=noninteractive
-  step "apt-get update" apt-get update -qq
+  # A failed earlier run can leave a sources entry apt refuses to read, which
+  # makes every later apt-get update fail. Drop it before touching apt.
+  if [ -f /etc/apt/sources.list.d/sury-php.list ] && ! apt-cache policy php8.4-cli >/dev/null 2>&1; then
+    as_root rm -f /etc/apt/sources.list.d/sury-php.list
+  fi
+  step "apt-get update" as_root apt-get update -qq
 
-  if ! php_ready && ! apt-cache show php8.4-cli >/dev/null 2>&1; then
+  if ! apt-cache show php8.4-cli >/dev/null 2>&1; then
     step "add sury php repository" bash -c '
-      apt-get install -y -qq lsb-release ca-certificates curl gnupg
-      curl -fsSL https://packages.sury.org/php/apt.gpg | gpg --dearmor -o /usr/share/keyrings/deb.sury.org-php.gpg
-      echo "deb [signed-by=/usr/share/keyrings/deb.sury.org-php.gpg] https://packages.sury.org/php/ $(lsb_release -sc) main" > /etc/apt/sources.list.d/sury-php.list
-      apt-get update -qq
+      set -euo pipefail
+      as_root() {
+        if [ "$(id -u)" -eq 0 ]; then "$@"; else sudo -n "$@"; fi
+      }
+      as_root apt-get install -y -qq lsb-release ca-certificates curl gnupg
+      tmp="$(mktemp)"
+      curl --compressed -fsSL https://packages.sury.org/php/apt.gpg | gpg --batch --yes --dearmor > "$tmp"
+      as_root install -m 644 "$tmp" /usr/share/keyrings/deb.sury.org-php.gpg
+      rm -f "$tmp"
+      codename="$(lsb_release -sc)"
+      printf "deb [signed-by=/usr/share/keyrings/deb.sury.org-php.gpg] https://packages.sury.org/php/ %s main\n" "$codename" \
+        | as_root tee /etc/apt/sources.list.d/sury-php.list >/dev/null
+      as_root apt-get update -qq
     '
   fi
 
-  step "install php and unzip" apt-get install -y -qq \
-    php-cli php-xml php-mbstring php-curl php-zip php-intl unzip
+  step "install php and unzip" as_root apt-get install -y -qq \
+    php8.4-cli php8.4-xml php8.4-mbstring php8.4-curl php8.4-zip php8.4-intl unzip
 
   if ! command -v composer >/dev/null 2>&1; then
     step "install composer" bash -c '
-      curl -fsSL https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+      set -euo pipefail
+      as_root() {
+        if [ "$(id -u)" -eq 0 ]; then "$@"; else sudo -n "$@"; fi
+      }
+      curl --compressed -fsSL https://getcomposer.org/installer | as_root php -- --install-dir=/usr/local/bin --filename=composer --quiet
     '
   fi
 }
@@ -57,5 +83,5 @@ install_php() {
 install_php
 
 # The package does not commit composer.lock. Composer resolves laravel/ai
-# from composer.json. --no-install is avoided so a warm vendor/ is reused.
+# from composer.json. A warm vendor/ is reused when composer.json is unchanged.
 step "composer update" composer update --no-interaction --prefer-dist --no-progress
