@@ -1,0 +1,124 @@
+name: Live Soak
+
+on:
+  schedule:
+    - cron: '0 8 * * *'
+  workflow_dispatch:
+    inputs:
+      laravel_ai_version:
+        description: 'laravel/ai constraint (default: latest stable; use 1.x-dev for prerelease)'
+        required: false
+        default: 'latest'
+        type: choice
+        options:
+          - latest
+          - 1.x-dev
+      run_stress:
+        description: 'Also run LiveStressTest (heavy repetition + long essays)'
+        required: false
+        default: false
+        type: boolean
+      run_web_search:
+        description: 'Also run CloudflareWebSearch live test (spends AI Gateway credits)'
+        required: false
+        default: false
+        type: boolean
+      third_party_model:
+        description: 'Optional third-party model slug (e.g. openai/gpt-4.1-mini; spends credits)'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  soak:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    name: Daily install-day soak (PHP 8.4 / laravel-ai ${{ inputs.laravel_ai_version || 'latest' }})
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check live credentials
+        id: creds
+        env:
+          WORKERS_AI_E2E_TOKEN: ${{ secrets.WORKERS_AI_E2E_TOKEN }}
+          WORKERS_AI_E2E_ACCOUNT: ${{ secrets.WORKERS_AI_E2E_ACCOUNT }}
+          WORKERS_AI_E2E_AUTH_GATEWAY: ${{ secrets.WORKERS_AI_E2E_AUTH_GATEWAY }}
+          WORKERS_AI_E2E_GATEWAY_TOKEN: ${{ secrets.WORKERS_AI_E2E_GATEWAY_TOKEN }}
+        run: |
+          if [ -z "$WORKERS_AI_E2E_TOKEN" ] || [ -z "$WORKERS_AI_E2E_ACCOUNT" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            {
+              echo "### Live soak skipped"
+              echo "Add repository secrets \`WORKERS_AI_E2E_TOKEN\` and \`WORKERS_AI_E2E_ACCOUNT\` (and optionally \`WORKERS_AI_E2E_GATEWAY\`, \`WORKERS_AI_E2E_GATEWAY_TOKEN\`, \`WORKERS_AI_E2E_AUTH_GATEWAY\`) to enable live Cloudflare Workers AI runs."
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+          if [ -n "$WORKERS_AI_E2E_AUTH_GATEWAY" ] && [ -n "$WORKERS_AI_E2E_GATEWAY_TOKEN" ]; then
+            echo "auth_gateway=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "auth_gateway=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup PHP
+        if: steps.creds.outputs.ready == 'true'
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.4'
+          coverage: none
+          tools: composer:v2
+
+      - name: Install fresh dependencies
+        if: steps.creds.outputs.ready == 'true'
+        run: |
+          if [ "${{ inputs.laravel_ai_version }}" = "1.x-dev" ]; then
+            composer config minimum-stability dev --no-interaction
+            composer config prefer-stable true --no-interaction
+            composer require "laravel/ai:1.x-dev" --no-update --no-interaction
+          fi
+          composer update --no-progress --prefer-dist --no-interaction
+          composer show laravel/ai --no-interaction | grep -E '^(name|versions|source)'
+          composer show laravel/framework --no-interaction | grep -E '^(name|versions|source)'
+
+      - name: Run catalog soak
+        if: steps.creds.outputs.ready == 'true'
+        env:
+          WORKERS_AI_E2E_SOAK: '1'
+          WORKERS_AI_E2E_TOKEN: ${{ secrets.WORKERS_AI_E2E_TOKEN }}
+          WORKERS_AI_E2E_ACCOUNT: ${{ secrets.WORKERS_AI_E2E_ACCOUNT }}
+          WORKERS_AI_E2E_GATEWAY: ${{ secrets.WORKERS_AI_E2E_GATEWAY }}
+          WORKERS_AI_E2E_GATEWAY_TOKEN: ${{ secrets.WORKERS_AI_E2E_GATEWAY_TOKEN }}
+        run: vendor/bin/pest tests/Integration/LiveSoakTest.php --colors=always
+
+      - name: Run optional stress, search, third-party, and auth-gateway suites
+        if: steps.creds.outputs.ready == 'true' && ((github.event_name == 'workflow_dispatch' && (inputs.run_stress || inputs.run_web_search || inputs.third_party_model != '')) || steps.creds.outputs.auth_gateway == 'true')
+        env:
+          WORKERS_AI_E2E_TOKEN: ${{ secrets.WORKERS_AI_E2E_TOKEN }}
+          WORKERS_AI_E2E_ACCOUNT: ${{ secrets.WORKERS_AI_E2E_ACCOUNT }}
+          WORKERS_AI_E2E_GATEWAY: ${{ secrets.WORKERS_AI_E2E_GATEWAY }}
+          WORKERS_AI_E2E_GATEWAY_TOKEN: ${{ secrets.WORKERS_AI_E2E_GATEWAY_TOKEN }}
+          WORKERS_AI_E2E_AUTH_GATEWAY: ${{ secrets.WORKERS_AI_E2E_AUTH_GATEWAY }}
+          WORKERS_AI_E2E_STRESS: ${{ inputs.run_stress && '1' || '' }}
+          WORKERS_AI_E2E_WEB_SEARCH: ${{ inputs.run_web_search && '1' || '' }}
+          WORKERS_AI_E2E_THIRD_PARTY_MODEL: ${{ inputs.third_party_model }}
+        run: |
+          if [ "${{ inputs.run_stress }}" = "true" ]; then
+            vendor/bin/pest tests/Integration/LiveStressTest.php --colors=always
+          fi
+          if [ "${{ inputs.run_web_search }}" = "true" ]; then
+            vendor/bin/pest tests/Integration/LiveMediaTest.php --filter="web search" --colors=always
+          fi
+          if [ -n "${{ inputs.third_party_model }}" ]; then
+            vendor/bin/pest tests/Integration/LiveSystemOneTest.php --filter="third-party" --colors=always
+          fi
+          if [ -n "$WORKERS_AI_E2E_AUTH_GATEWAY" ] && [ -n "$WORKERS_AI_E2E_GATEWAY_TOKEN" ]; then
+            vendor/bin/pest tests/Integration/LiveAuthenticatedGatewayTest.php --colors=always
+          fi

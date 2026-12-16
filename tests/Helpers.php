@@ -104,12 +104,25 @@ function lastRequestBody(): array
  * Live E2E helpers (tests/Integration). Centralized here so every
  * integration file can use them regardless of which file Pest loads first.
  */
+function e2eEnv(string $name): ?string
+{
+    $value = getenv($name);
+
+    if (! is_string($value)) {
+        return null;
+    }
+
+    $trimmed = trim($value);
+
+    return $trimmed === '' ? null : $trimmed;
+}
+
 function e2eCredentials(): ?array
 {
-    $token = getenv('WORKERS_AI_E2E_TOKEN');
-    $account = getenv('WORKERS_AI_E2E_ACCOUNT');
+    $token = e2eEnv('WORKERS_AI_E2E_TOKEN');
+    $account = e2eEnv('WORKERS_AI_E2E_ACCOUNT');
 
-    return ($token && $account) ? ['token' => $token, 'account' => $account] : null;
+    return ($token !== null && $account !== null) ? ['token' => $token, 'account' => $account] : null;
 }
 
 function configureLiveProvider(array $overrides = []): void

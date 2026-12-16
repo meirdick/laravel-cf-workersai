@@ -115,10 +115,19 @@ describe('through a gateway', function () {
     test('clairic answers', fn () => assertClairicAnswers())
         ->skip(fn () => e2eCredentials() === null || ! env('WORKERS_AI_E2E_GATEWAY'), 'Set WORKERS_AI_E2E_GATEWAY.');
 
-    test('a third-party model on compat fails with a Cloudflare key', function () {
-        expect(fn () => agent('Reply with one word.')->prompt('Say pong.', provider: 'workers-ai', model: env('WORKERS_AI_E2E_THIRD_PARTY_MODEL')))
-            ->toThrow(\Illuminate\Http\Client\RequestException::class, '401');
-    })->skip(fn () => e2eCredentials() === null || ! env('WORKERS_AI_E2E_GATEWAY') || ! env('WORKERS_AI_E2E_THIRD_PARTY_MODEL'), 'Set WORKERS_AI_E2E_GATEWAY and WORKERS_AI_E2E_THIRD_PARTY_MODEL.');
+    test('a third-party model on compat answers with BYOK/Unified Billing or rejects with 401', function () {
+        try {
+            $response = agent('Reply with one word.')->prompt(
+                'Say pong.',
+                provider: 'workers-ai',
+                model: e2eEnv('WORKERS_AI_E2E_THIRD_PARTY_MODEL'),
+            );
+
+            expect($response->text)->not->toBeEmpty();
+        } catch (\Illuminate\Http\Client\RequestException $exception) {
+            expect($exception->response?->status())->toBe(401);
+        }
+    })->skip(fn () => e2eCredentials() === null || e2eEnv('WORKERS_AI_E2E_GATEWAY') === null || e2eEnv('WORKERS_AI_E2E_THIRD_PARTY_MODEL') === null, 'Set WORKERS_AI_E2E_GATEWAY and WORKERS_AI_E2E_THIRD_PARTY_MODEL.');
 });
 
 describe('gateway id header on the direct API', function () {
