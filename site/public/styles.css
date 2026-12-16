@@ -51,7 +51,7 @@ p { margin: 0; }
 .top__nav a:hover { color: var(--ink); }
 
 .hero { padding-block: clamp(2.2rem, 6vw, 4.5rem) 2.75rem; }
-.hero__copy { display: grid; gap: 1.15rem; max-width: 44rem; }
+.hero__copy { display: grid; gap: 1.15rem; max-width: 44rem; min-width: 0; }
 .lede { color: var(--ink-soft); font-size: 1.125rem; max-width: 38rem; }
 .hero .lede { color: var(--ink); max-width: none; }
 .hero .lede a { color: var(--accent); }
@@ -59,12 +59,13 @@ p { margin: 0; }
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  min-width: 0;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 0.7rem 0.8rem;
 }
-.install pre { flex: 1; }
+.install pre { flex: 1; min-width: 0; }
 .install code { font-size: 0.92rem; }
 .copy, .btn {
   font: inherit;
