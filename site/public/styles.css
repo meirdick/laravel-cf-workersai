@@ -121,5 +121,6 @@ p { margin: 0; }
 @media (max-width: 36rem) {
   .install { flex-direction: column; align-items: stretch; }
   .copy { align-self: start; }
-  .install pre, .sample pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .install code { font-size: 0.78rem; }
+  .sample pre { font-size: 0.72rem; white-space: pre-wrap; }
 }
