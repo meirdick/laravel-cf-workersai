@@ -93,7 +93,7 @@ p { margin: 0; }
   border-radius: 12px;
   padding: 1rem 1.05rem;
 }
-.sample { display: grid; gap: 0.7rem; align-content: start; }
+.sample { display: grid; gap: 0.7rem; align-content: start; min-width: 0; }
 .sample p, .card p { color: var(--ink-soft); }
 .sample pre {
   background: var(--paper);
@@ -101,6 +101,7 @@ p { margin: 0; }
   padding: 0.75rem 0.85rem;
   font-size: 0.82rem;
   line-height: 1.45;
+  max-width: 100%;
 }
 .more a, .card:hover h3 { color: var(--accent); }
 .card {
@@ -114,7 +115,7 @@ p { margin: 0; }
 .card:hover { border-color: var(--accent); }
 .miss { padding-block: 4rem 6rem; display: grid; gap: 1rem; }
 @media (max-width: 52rem) {
-  .pair, .cards { grid-template-columns: 1fr; }
+  .pair, .cards { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 36rem) {
   .install { flex-direction: column; align-items: stretch; }
