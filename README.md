@@ -2,7 +2,7 @@
 
 [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/) provider for the [Laravel AI SDK](https://github.com/laravel/ai): text, embeddings, reranking, images, speech, transcription, [Clef](https://developers.cloudflare.com/workers-ai/models/clef/) decisions and [Clairic](https://developers.cloudflare.com/workers-ai/models/clairic/) typed extraction, with [AI Gateway](https://developers.cloudflare.com/ai-gateway/) routing.
 
-Docs: [laravel-cf-workersai-docs.mdick85.workers.dev/docs](https://laravel-cf-workersai-docs.mdick85.workers.dev/docs/)
+Docs: [laravel-cf-workersai.meirdick.com/docs](https://laravel-cf-workersai.meirdick.com/docs/)
 
 ## Install
 
@@ -33,7 +33,7 @@ Then add the provider to `config/ai.php`, which reads those values:
 ],
 ```
 
-The token needs the Account, Workers AI, Read permission. With `account_id` alone, the package calls Workers AI directly. Add `gateway` to send the same calls through an AI Gateway. `url` replaces both, and you can't set it together with `account_id`. If your gateway has authentication turned on, it also needs `gateway_token`. See [Direct and gateway routes](https://laravel-cf-workersai-docs.mdick85.workers.dev/docs/concepts/routes/).
+The token needs the Account, Workers AI, Read permission. With `account_id` alone, the package calls Workers AI directly. Add `gateway` to send the same calls through an AI Gateway. `url` replaces both, and you can't set it together with `account_id`. If your gateway has authentication turned on, it also needs `gateway_token`. See [Direct and gateway routes](https://laravel-cf-workersai.meirdick.com/docs/concepts/routes/).
 
 ## Text
 
@@ -115,13 +115,13 @@ Use this package when you also want a default token cap, an exception when a rea
 
 The rest is in the docs:
 
-- [Quickstart](https://laravel-cf-workersai-docs.mdick85.workers.dev/docs/quickstart/)
-- [Clef](https://laravel-cf-workersai-docs.mdick85.workers.dev/docs/system-one/clef/) and [Clairic](https://laravel-cf-workersai-docs.mdick85.workers.dev/docs/system-one/clairic/)
-- [Direct and gateway routes](https://laravel-cf-workersai-docs.mdick85.workers.dev/docs/concepts/routes/)
-- [Reranking](https://laravel-cf-workersai-docs.mdick85.workers.dev/docs/guides/reranking/), [images](https://laravel-cf-workersai-docs.mdick85.workers.dev/docs/guides/images/), [speech and transcription](https://laravel-cf-workersai-docs.mdick85.workers.dev/docs/guides/audio/), [documents](https://laravel-cf-workersai-docs.mdick85.workers.dev/docs/guides/documents/), [web search](https://laravel-cf-workersai-docs.mdick85.workers.dev/docs/guides/web-search/)
-- [AI Gateway](https://laravel-cf-workersai-docs.mdick85.workers.dev/docs/guides/ai-gateway/)
-- [Configuration](https://laravel-cf-workersai-docs.mdick85.workers.dev/docs/reference/configuration/)
-- [Upgrade to 1.0](https://laravel-cf-workersai-docs.mdick85.workers.dev/docs/guides/upgrade/)
+- [Quickstart](https://laravel-cf-workersai.meirdick.com/docs/quickstart/)
+- [Clef](https://laravel-cf-workersai.meirdick.com/docs/system-one/clef/) and [Clairic](https://laravel-cf-workersai.meirdick.com/docs/system-one/clairic/)
+- [Direct and gateway routes](https://laravel-cf-workersai.meirdick.com/docs/concepts/routes/)
+- [Reranking](https://laravel-cf-workersai.meirdick.com/docs/guides/reranking/), [images](https://laravel-cf-workersai.meirdick.com/docs/guides/images/), [speech and transcription](https://laravel-cf-workersai.meirdick.com/docs/guides/audio/), [documents](https://laravel-cf-workersai.meirdick.com/docs/guides/documents/), [web search](https://laravel-cf-workersai.meirdick.com/docs/guides/web-search/)
+- [AI Gateway](https://laravel-cf-workersai.meirdick.com/docs/guides/ai-gateway/)
+- [Configuration](https://laravel-cf-workersai.meirdick.com/docs/reference/configuration/)
+- [Upgrade to 1.0](https://laravel-cf-workersai.meirdick.com/docs/guides/upgrade/)
 
 ## License
 
