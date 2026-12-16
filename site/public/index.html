@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>laravel-cf-workersai: Workers AI for the Laravel AI SDK</title>
-<meta name="description" content="Cloudflare Workers AI provider for the Laravel AI SDK. Text, embeddings, reranking, images, speech, transcription, Clef decisions and Clairic typed extraction.">
+<meta name="description" content="meirdick/laravel-cf-workersai is a Cloudflare Workers AI provider for the Laravel AI SDK. Add a workers-ai entry to config/ai.php and Laravel AI calls run on the models Cloudflare hosts.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17140f" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="laravel-cf-workersai">
-<meta property="og:description" content="Cloudflare Workers AI provider for the Laravel AI SDK.">
+<meta property="og:description" content="A Cloudflare Workers AI provider for the Laravel AI SDK. Install it, add a workers-ai entry to config/ai.php, and your Laravel AI calls run on the models Cloudflare hosts.">
 <meta property="og:url" content="https://laravel-cf-workersai.meirdick.com/">
 <link rel="canonical" href="https://laravel-cf-workersai.meirdick.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -35,41 +35,19 @@
     <div class="wrap hero__in">
       <div class="hero__copy">
         <h1 id="hero-title">Workers AI for the Laravel AI SDK</h1>
-        <p class="lede">Install the package, add a <code>workers-ai</code> provider, and Laravel AI calls run on the models Cloudflare hosts.</p>
+        <p class="lede"><code>meirdick/laravel-cf-workersai</code> is a <a href="https://developers.cloudflare.com/workers-ai/">Cloudflare Workers AI</a> provider for the <a href="https://laravel.com/docs/ai-sdk">Laravel AI SDK</a>. Install it, add a <code>workers-ai</code> entry to <code>config/ai.php</code>, and your Laravel AI calls run on the models Cloudflare hosts: text, embeddings, reranking, images, speech, transcription, Clef decisions and Clairic typed extraction. You can call Cloudflare directly or route through <a href="/docs/concepts/routes/">AI Gateway</a>.</p>
+        <p>The calling code stays the same either way. Only the config differs.</p>
         <div class="install">
           <pre id="install-cmd"><code>composer require meirdick/laravel-cf-workersai</code></pre>
           <button class="copy" type="button" data-copy="install-cmd">Copy</button>
         </div>
         <div class="actions">
           <a class="btn btn--primary" href="/docs/quickstart/">Read the quickstart</a>
+          <a class="btn" href="/docs/overview/">Read the overview</a>
           <a class="btn" href="https://github.com/meirdick/laravel-cf-workersai">View on GitHub</a>
         </div>
         <p class="fine">Open source, MIT. Not affiliated with Cloudflare or Laravel.</p>
       </div>
-    </div>
-  </section>
-
-  <section class="block" aria-labelledby="calls-title">
-    <div class="wrap">
-      <h2 id="calls-title">What you can call</h2>
-      <ul class="calls">
-        <li>Text, tools and streaming</li>
-        <li>Embeddings</li>
-        <li>Clef decisions</li>
-        <li>Clairic typed extraction</li>
-        <li>Reranking</li>
-        <li>Images, speech and transcription</li>
-        <li>Documents and web search</li>
-      </ul>
-      <p class="more"><a href="/docs/overview/">Models and APIs are in the overview.</a></p>
-    </div>
-  </section>
-
-  <section class="block block--last" aria-labelledby="routes-title">
-    <div class="wrap">
-      <h2 id="routes-title">Direct, or through AI Gateway</h2>
-      <p class="lede">Calls go to Workers AI, or through AI Gateway when you want logs, caching and rate limits. The calling code stays the same.</p>
-      <p class="more"><a href="/docs/concepts/routes/">Direct and gateway routes</a></p>
     </div>
   </section>
 </main>

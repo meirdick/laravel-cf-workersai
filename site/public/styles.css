@@ -49,9 +49,11 @@ p { margin: 0; }
 .top__nav a { text-decoration: none; color: var(--ink-soft); }
 .top__nav a:hover { color: var(--ink); }
 
-.hero { padding-block: clamp(2.2rem, 6vw, 4.5rem) 2.5rem; }
+.hero { padding-block: clamp(2.2rem, 6vw, 4.5rem) 4.5rem; }
 .hero__copy { display: grid; gap: 1.15rem; }
 .lede { color: var(--ink-soft); font-size: 1.125rem; max-width: 38rem; }
+.hero .lede { color: var(--ink); max-width: none; }
+.hero .lede a { color: var(--accent); }
 .install {
   display: flex;
   align-items: center;
@@ -76,12 +78,6 @@ p { margin: 0; }
 .btn--primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.7rem; }
 .fine { color: var(--ink-soft); font-size: 0.92rem; }
-
-.block { padding-block: 0.4rem 2.4rem; }
-.block--last { padding-bottom: 4rem; }
-.calls { margin: 0.9rem 0 0; padding-left: 1.15rem; display: grid; gap: 0.35rem; }
-.more { margin-top: 1rem; }
-.more a { color: var(--accent); }
 .miss { padding-block: 4rem 6rem; display: grid; gap: 1rem; }
 @media (max-width: 36rem) {
   .install { flex-direction: column; align-items: stretch; }
