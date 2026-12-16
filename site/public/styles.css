@@ -122,5 +122,6 @@ p { margin: 0; }
   .install { flex-direction: column; align-items: stretch; }
   .copy { align-self: start; }
   .install code { font-size: 0.78rem; }
+  .install pre { white-space: pre-wrap; }
   .sample pre { font-size: 0.72rem; white-space: pre-wrap; }
 }
