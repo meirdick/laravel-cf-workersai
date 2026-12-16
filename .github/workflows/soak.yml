@@ -1,8 +1,9 @@
 name: Live Soak
 
 on:
-  schedule:
-    - cron: '0 8 * * *'
+  # Uncomment once WORKERS_AI_E2E_TOKEN and WORKERS_AI_E2E_ACCOUNT are added as repository secrets.
+  # schedule:
+  #   - cron: '0 8 * * *'
   workflow_dispatch:
     inputs:
       laravel_ai_version:
