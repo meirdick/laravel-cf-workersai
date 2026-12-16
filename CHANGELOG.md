@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-16
+
 ### Fixed
 
 - **`#[UseSmartestModel]` pointed at a retired model.** `smartestTextModel()` defaulted to `@cf/moonshotai/kimi-k2.6`. A direct run on 2026-12-16 returned HTTP 410, error 5028. The default is now `@cf/deepseek-ai/deepseek-v4.1-flash-1017`, the frontier id in Cloudflare's 2026-11-20 deprecation post. A one-word prompt the same day, with `reasoning_effort` none and `max_tokens` 16, returned "pong". Override with `models.text.smartest`. Tool calling on this id was not re-measured.
