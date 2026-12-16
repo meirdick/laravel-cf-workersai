@@ -36,7 +36,6 @@
       <div class="hero__copy">
         <h1 id="hero-title">Workers AI for the Laravel AI SDK</h1>
         <p class="lede"><code>meirdick/laravel-cf-workersai</code> is a <a href="https://developers.cloudflare.com/workers-ai/">Cloudflare Workers AI</a> provider for the <a href="https://laravel.com/docs/ai-sdk">Laravel AI SDK</a>. Install it, add a <code>workers-ai</code> entry to <code>config/ai.php</code>, and your Laravel AI calls run on the models Cloudflare hosts: text, embeddings, reranking, images, speech, transcription, Clef decisions and Clairic typed extraction. You can call Cloudflare directly or route through <a href="/docs/concepts/routes/">AI Gateway</a>.</p>
-        <p>The calling code stays the same either way. Only the config differs.</p>
         <div class="install">
           <pre id="install-cmd"><code>composer require meirdick/laravel-cf-workersai</code></pre>
           <button class="copy" type="button" data-copy="install-cmd">Copy</button>
@@ -48,6 +47,66 @@
         </div>
         <p class="fine">Open source, MIT. Not affiliated with Cloudflare or Laravel.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="answers-title">
+    <div class="wrap">
+      <h2 id="answers-title">Clef and Clairic</h2>
+      <p class="band__lead">Clef and Clairic do not generate text. They read the input once and return typed answers with probabilities. Clef uses Laravel AI classification. Laravel AI has no extraction API, so the package adds one for Clairic.</p>
+      <div class="pair">
+        <article class="sample">
+          <h3>Clef decides</h3>
+          <p>Choose among options you list. Clef needs <code>laravel/ai</code> 1.0 or later.</p>
+          <pre><code>use Laravel\Ai\Classification;
+use Laravel\Ai\Classification\Boolean;
+
+$response = Classification::of($ticket)
+    -&gt;question('urgent', new Boolean('Urgent?'))
+    -&gt;classify(provider: 'workers-ai');
+
+$response['urgent']-&gt;isTrue();</code></pre>
+          <p class="more"><a href="/docs/system-one/clef/">Clef guide</a></p>
+        </article>
+        <article class="sample">
+          <h3>Clairic extracts</h3>
+          <p>Read a typed value, or null when the input does not say. Works on every supported <code>laravel/ai</code> version.</p>
+          <pre><code>use Meirdick\WorkersAi\Extraction;
+use Meirdick\WorkersAi\Extraction\Number;
+
+$invoice = Extraction::of($text)
+    -&gt;field('total', new Number(unit: 'USD'))
+    -&gt;extract();
+
+$invoice['total']-&gt;value();</code></pre>
+          <p class="more"><a href="/docs/system-one/clairic/">Clairic guide</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--last" aria-label="What the package adds">
+    <div class="wrap">
+      <ul class="cards">
+        <li>
+          <a class="card" href="/docs/overview/">
+            <h3>All of Laravel AI</h3>
+            <p>Text, tools, embeddings, reranking, images, speech and transcription, with the Laravel AI code you already write.</p>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="/docs/concepts/routes/">
+            <h3>Direct or gateway</h3>
+            <p>One <code>gateway</code> key adds AI Gateway logs, caching and rate limits. The calling code stays the same.</p>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="/docs/overview/#what-the-package-adds">
+            <h3>Cloudflare failures handled</h3>
+            <p>A 4096 token cap by default, an exception when a reasoning model returns no text, retries on HTTP 429 and edge errors, and neuron figures on every call.</p>
+          </a>
+        </li>
+      </ul>
     </div>
   </section>
 </main>
