@@ -88,17 +88,11 @@ test('text and embeddings on the header route need only the key', function () {
         ->and(Embeddings::for(['hi'])->generate(provider: 'workers-ai', model: '@cf/baai/bge-base-en-v1.5')->embeddings)->toHaveCount(1);
 })->skip($noAuthGateway, 'Set WORKERS_AI_E2E_AUTH_GATEWAY and WORKERS_AI_E2E_GATEWAY_TOKEN.');
 
-test('flux-2 needs the gateway token on both routes', function () {
+test('flux-2 on api.cloudflare.com needs only the key, with gateway or header', function () {
     foreach ([authGatewayConfig(), authHeaderConfig()] as $config) {
         configureLiveProvider($config);
         app(\Laravel\Ai\AiManager::class)->forgetInstance('workers-ai');
 
-        expect(fn () => Image::of('A red square.')->size('512x512')->quality('low')->generate(provider: 'workers-ai'))
-            ->toThrow(RequestException::class, '401');
+        expect(getimagesizefromstring((string) Image::of('A red square.')->size('512x512')->quality('low')->generate(provider: 'workers-ai')))->toBeArray();
     }
-
-    configureLiveProvider(authHeaderConfig(getenv('WORKERS_AI_E2E_GATEWAY_TOKEN')));
-    app(\Laravel\Ai\AiManager::class)->forgetInstance('workers-ai');
-
-    expect(getimagesizefromstring((string) Image::of('A red square.')->size('512x512')->quality('low')->generate(provider: 'workers-ai')))->toBeArray();
 })->skip($noAuthGateway, 'Set WORKERS_AI_E2E_AUTH_GATEWAY and WORKERS_AI_E2E_GATEWAY_TOKEN.');

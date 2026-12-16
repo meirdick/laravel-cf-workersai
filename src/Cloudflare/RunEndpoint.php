@@ -68,25 +68,22 @@ final class RunEndpoint
     /**
      * The URL for a multipart run.
      *
-     * Cloudflare rejects multipart on `/ai/run` with a `cf-aig-gateway-id`
-     * header: HTTP 500 `Invalid request body`, measured 2026-11-05 on flux-2.
-     * The gateway's own `workers-ai/` path accepts it, and there an
-     * authenticated gateway needs `gateway_token`. Direct calls stay on
-     * `/ai/run`.
+     * On 2026-11-05, Cloudflare rejected multipart on `/ai/run` with a
+     * `cf-aig-gateway-id` header (HTTP 500 `Invalid request body`), so 1.3.0
+     * diverted FLUX.2 to `gateway.ai.cloudflare.com/.../workers-ai/{model}`.
+     * Re-measured 2026-12-16: `/ai/run` with `cf-aig-gateway-id` now accepts
+     * multipart (prompt-only and reference images), returns HTTP 200 with
+     * `cf-aig-event-id` / `cf-ai-neurons`, and needs only `key`, while the
+     * gateway's `workers-ai/{model}` path returns HTTP 401 `code: 10000`.
+     *
+     * Kept as a public method for backwards compatibility; it now returns the
+     * same `/ai/run` URL as `resolve()`.
      *
      * @param  array<string, mixed>  $config  the provider's additionalConfiguration()
      */
     public static function multipartUrl(array $config, string $model): string
     {
-        $resolved = self::resolve($config, $model);
-        $accountId = self::nonEmpty($config['account_id'] ?? null);
-        $gateway = self::gateway($config);
-
-        if ($accountId === null || $gateway === null) {
-            return $resolved['url'];
-        }
-
-        return BaseUrl::providerUrl($accountId, $gateway, 'workers-ai/'.self::bareModel($model));
+        return self::resolve($config, $model)['url'];
     }
 
     /**

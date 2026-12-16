@@ -65,13 +65,13 @@ CLOUDFLARE_AI_GATEWAY_TOKEN=your-gateway-token
 
 The package sends `cf-aig-authorization: Bearer <gateway_token>`, and your `key` still goes in `Authorization`. If `gateway_token` is empty, the package doesn't send the header.
 
-Calls that go to `api.cloudflare.com`, such as Clef and Clairic, don't need the gateway token, because that API reads your API token from `Authorization` (tested on 2026-11-05). FLUX.2 image models are the exception and do need it. See [Non-JSON models](/concepts/routes/#non-json-models).
+Calls that go to `api.cloudflare.com`, such as Clef, Clairic, reranking, images, speech and Whisper, don't need the gateway token, because that API reads your API token from `Authorization`. See [Non-JSON models](/concepts/routes/#non-json-models).
 
 Without the header, or with a wrong token, an authenticated gateway returns HTTP 401 with `{"code":2009,"message":"Unauthorized"}`, and Laravel throws `Illuminate\Http\Client\RequestException`. The message doesn't name the gateway or the header, so check `gateway_token` first.
 
 ## Direct route with a gateway header
 
-You can also get gateway features while staying on the direct route. Cloudflare's REST API on `api.cloudflare.com` routes a request through a gateway when it carries the `cf-aig-gateway-id` header. This needs no `gateway` key, and no second token even on an authenticated gateway. The exceptions are FLUX.2, which still needs the token, and `nova-3`, which can't use a gateway at all. See [Non-JSON models](/concepts/routes/#non-json-models).
+You can also get gateway features while staying on the direct route. Cloudflare's REST API on `api.cloudflare.com` routes a request through a gateway when it carries the `cf-aig-gateway-id` header. This needs no `gateway` key, and no second token even on an authenticated gateway. The exception is `nova-3`, which can't use a gateway at all. See [Non-JSON models](/concepts/routes/#non-json-models).
 
 Keep the slug in your application's `.env` file as `CLOUDFLARE_AI_GATEWAY`, and read it in `config/ai.php`:
 

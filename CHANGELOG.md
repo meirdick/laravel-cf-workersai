@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- **FLUX.2 image generation with an AI Gateway stays on `/ai/run`.** In 1.3.0, `RunEndpoint::multipartUrl()` routed FLUX.2 multipart requests to `gateway.ai.cloudflare.com/.../workers-ai/{model}` because `/ai/run` with `cf-aig-gateway-id` returned HTTP 500 on 2026-11-05. Measured 2026-12-16: `gateway.ai.cloudflare.com/.../workers-ai/{model}` returns HTTP 401 (`code: 10000`) even when both `Authorization` and `cf-aig-authorization` are sent, while `api.cloudflare.com/.../ai/run/{model}` with `cf-aig-gateway-id` now accepts multipart (prompt-only and reference images), returns HTTP 200 with gateway log headers (`cf-aig-event-id`, `cf-aig-log-id`) and `cf-ai-neurons`, and needs only `key`. `RunEndpoint::multipartUrl()` is kept for backwards compatibility and now returns the `/ai/run` URL.
+
+### Added
+
+- **Install-day catalog soak (`tests/Integration/LiveSoakTest.php`) and scheduled CI workflows.** Gated by `WORKERS_AI_E2E_SOAK=1`, the soak reads every default model from `WorkersAiProvider` across direct, gateway, and gateway-header routes, verifies uncapped `default_max_tokens`, streaming usage/neurons, and tool calling, and runs 3x repetition sweeps on flaky paths. Added `.github/workflows/prerelease.yml` (daily against `laravel/ai:1.x-dev`, `laravel/framework:13.x-dev`, and advisory Laravel 14 `dev-master`) and `.github/workflows/soak.yml` (daily live soak).
+
 ## [1.3.1] - 2026-12-16
 
 ### Fixed

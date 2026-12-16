@@ -25,7 +25,7 @@ Every route needs a Cloudflare API token with the Account, Workers AI, Read perm
 | --- | --- | --- |
 | Direct | `key`, `account_id` | No |
 | Gateway | `key`, `account_id`, `gateway` | `gateway_token`, only if Authenticated Gateway is on |
-| Direct with a gateway header | `key`, `account_id`, `headers` | `gateway_token`, only on an authenticated gateway, and only for FLUX.2 |
+| Direct with a gateway header | `key`, `account_id`, `headers` | No |
 | Custom | `key`, `url` | Depends on the URL |
 
 The values go in your application's `.env` file, and `config/ai.php` reads them with `env()`.
@@ -146,7 +146,7 @@ Three calls don't follow this table:
 | Reranking, images, speech, transcription | Yes | Yes, except [`nova-3`](#non-json-models) | Yes, except [`nova-3`](#non-json-models) |
 | Neuron event | Yes | Yes | Yes |
 | Gateway logs, analytics, caching, rate limits | No | Yes | Yes |
-| Authenticated Gateway | Not applicable | Needs `gateway_token` | `key` is enough, except for FLUX.2 |
+| Authenticated Gateway | Not applicable | Needs `gateway_token` | `key` is enough |
 | Third-party model with `model:` | Yes | No. See below. | Yes |
 
 You set gateway features such as caching and rate limits in the Cloudflare dashboard. The package doesn't set them.
@@ -164,11 +164,11 @@ Run API calls with a JSON body go to `api.cloudflare.com`, which reads the API t
 
 ## Non-JSON models
 
-Cloudflare's REST API rejects a request body that isn't JSON when it goes through a gateway. So these three kinds of model behave differently once you set a gateway (tested on 2026-11-05):
+Non-JSON request bodies behave differently once you set a gateway:
 
 | Model | Body | With a gateway |
 | --- | --- | --- |
-| `@cf/black-forest-labs/flux-2-klein-4b`, `flux-2-klein-9b`, `flux-2-dev` | Multipart | Uses `gateway.ai.cloudflare.com/v1/{account}/{gateway}/workers-ai/{model}`. On an authenticated gateway, needs `gateway_token` on both routes. |
+| `@cf/black-forest-labs/flux-2-klein-4b`, `flux-2-klein-9b`, `flux-2-dev` | Multipart | Stays on `api.cloudflare.com/.../ai/run/{model}` with the `cf-aig-gateway-id` header, so `key` is enough even on an authenticated gateway (re-measured 2026-12-16). |
 | `@cf/openai/whisper`, `@cf/openai/whisper-tiny-en` | Raw audio | Sends a JSON byte array instead. `key` is enough. JSON is about 4 times the size of the audio. The catalog marks `whisper-tiny-en` deprecated as of 2026-11-20. `whisper` has no deprecation mark. |
 | `@cf/deepgram/nova-3` | Raw audio | Throws `InvalidArgumentException`. Cloudflare has no form of this request that works through a gateway. |
 

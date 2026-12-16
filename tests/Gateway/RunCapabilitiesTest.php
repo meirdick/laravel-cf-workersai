@@ -187,32 +187,36 @@ test('a fifth reference image throws before a request', function () {
     Http::assertNothingSent();
 });
 
-test('flux-2 uses the gateway url when a gateway is set, because the header route rejects multipart', function () {
+test('flux-2 stays on the run url with the gateway header when a gateway is set', function () {
     config(['ai.providers.workers-ai.gateway' => 'my-gateway']);
     Http::fake(['*' => Http::response(runEnvelope(['image' => base64_encode('x')]))]);
 
     Image::of('x')->generate(provider: 'workers-ai');
 
-    Http::assertSent(fn (Request $request): bool => $request->url() === 'https://gateway.ai.cloudflare.com/v1/acct123/my-gateway/workers-ai/@cf/black-forest-labs/flux-2-klein-4b'
+    Http::assertSent(fn (Request $request): bool => $request->url() === RUN_URL.'@cf/black-forest-labs/flux-2-klein-4b'
+        && $request->hasHeader('cf-aig-gateway-id', 'my-gateway')
         && $request->isMultipart());
 });
 
-test('flux-2 also uses the gateway url with the gateway header in config', function () {
+test('flux-2 stays on the run url with a custom gateway header in config', function () {
     config(['ai.providers.workers-ai.headers' => ['CF-AIG-Gateway-Id' => 'my-gateway']]);
     Http::fake(['*' => Http::response(runEnvelope(['image' => base64_encode('x')]))]);
 
     Image::of('x')->generate(provider: 'workers-ai');
 
-    Http::assertSent(fn (Request $request): bool => str_starts_with($request->url(), 'https://gateway.ai.cloudflare.com/v1/acct123/my-gateway/workers-ai/'));
+    Http::assertSent(fn (Request $request): bool => $request->url() === RUN_URL.'@cf/black-forest-labs/flux-2-klein-4b'
+        && $request->hasHeader('CF-AIG-Gateway-Id', 'my-gateway')
+        && $request->isMultipart());
 });
 
-test('a gateway token reaches flux-2 on the gateway url', function () {
+test('a gateway token still reaches flux-2 when configured', function () {
     config(['ai.providers.workers-ai.gateway' => 'my-gateway', 'ai.providers.workers-ai.gateway_token' => 'gw-token']);
     Http::fake(['*' => Http::response(runEnvelope(['image' => base64_encode('x')]))]);
 
     Image::of('x')->generate(provider: 'workers-ai');
 
-    Http::assertSent(fn (Request $request): bool => $request->hasHeader('cf-aig-authorization', 'Bearer gw-token'));
+    Http::assertSent(fn (Request $request): bool => $request->url() === RUN_URL.'@cf/black-forest-labs/flux-2-klein-4b'
+        && $request->hasHeader('cf-aig-authorization', 'Bearer gw-token'));
 });
 
 test('json image models stay on the run url with the gateway header', function () {

@@ -23,8 +23,8 @@ use Meirdick\WorkersAi\Gateway\Concerns\PostsWorkersAiRun;
  *
  * The catalog has three request shapes, read from each model's schema:
  *   - `flux-2-*` take multipart form data, even for a prompt alone, and accept
- *     up to 4 reference images. They reply with JSON `{image}`. With a gateway,
- *     they use the gateway's own URL. See `RunEndpoint::multipartUrl()`.
+ *     up to 4 reference images. They reply with JSON `{image}` and stay on
+ *     `/ai/run` with `cf-aig-gateway-id` when a gateway is configured.
  *   - `flux-1-schnell` takes JSON `{prompt, steps}` and rejects any other key,
  *     including `width`. It replies with JSON `{image}`.
  *   - The others take JSON with `width`, `height` and `num_steps`. Some reply
