@@ -21,6 +21,7 @@ final class ClefModel
     /** @var array<string, string> */
     private const SELECTORS = [
         '@cf/cloudflare/clef' => 'clef',
+        '@cf/cloudflare/clef-2' => 'clef-2',
         '@cf/cloudflare/clef-flash' => 'clef-flash',
         '@cf/cloudflare/clef-omni' => 'clef-omni',
     ];
@@ -37,7 +38,7 @@ final class ClefModel
         return self::SELECTORS[$bare]
             ?? throw new InvalidArgumentException(
                 "Workers AI model '{$model}' is not a Clef decision model. "
-                .'Use @cf/cloudflare/clef, @cf/cloudflare/clef-flash or @cf/cloudflare/clef-omni.'
+                .'Use @cf/cloudflare/clef, @cf/cloudflare/clef-2, @cf/cloudflare/clef-flash or @cf/cloudflare/clef-omni.'
             );
     }
 

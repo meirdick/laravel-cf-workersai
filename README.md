@@ -63,7 +63,7 @@ $response = Classification::of($ticket)
 $response['urgent']->isTrue();
 ```
 
-The default model is `@cf/cloudflare/clef`. You can also use `clef-flash` and `clef-omni`.
+The default model is `@cf/cloudflare/clef`. You can also use `clef-2`, `clef-flash` and `clef-omni`.
 
 Clairic is Cloudflare's extraction model. Instead of picking from answers you list, it returns a typed value for each field you ask for, or null when the input doesn't say. It works on every supported `laravel/ai` version.
 

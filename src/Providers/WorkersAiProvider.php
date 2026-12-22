@@ -218,32 +218,30 @@ class WorkersAiProvider extends Provider implements AudioProvider, EmbeddingProv
     /**
      * The model `#[UseCheapestModel]` resolves to.
      *
-     * `@cf/meta/llama-3.1-8b-instruct` was the default through 0.6.1.
-     * Cloudflare answers that id with `410 Model has been deprecated`
-     * (verified 2026-09-09). The catalog marks
-     * `@cf/meta/llama-3.2-3b-instruct` deprecated as of 2026-11-20. A direct
-     * run on 2026-12-16 still returned HTTP 200. Cloudflare's smaller
-     * replacement, `@cf/google/gemma-4-26b-a4b-it`, returned empty content
-     * at a 64-token cap the same day, so this default stays.
-     * Override with `models.text.cheapest`.
+     * `@cf/meta/llama-3.2-3b-instruct` was the default through 1.3.2. A
+     * direct run on 2026-12-22 returned HTTP 410. This id is the cheapest
+     * catalog model that calls tools. The same day it answered a one-word
+     * prompt and completed a tool call. It reasons first, so give it the
+     * default token cap, not a small one. Override with
+     * `models.text.cheapest`.
      */
     public function cheapestTextModel(): string
     {
-        return $this->config['models']['text']['cheapest'] ?? '@cf/meta/llama-3.2-3b-instruct';
+        return $this->config['models']['text']['cheapest'] ?? '@cf/zai-org/glm-4.7-flash';
     }
 
     /**
      * The model `#[UseSmartestModel]` resolves to.
      *
-     * `@cf/moonshotai/kimi-k2.6` was the default through 1.3.0. A direct run
-     * on 2026-12-16 returned HTTP 410, error 5028. This id is the frontier
-     * model Cloudflare names in the 2026-11-20 deprecation post. The same
-     * day, a one-word prompt with `reasoning_effort` none and `max_tokens`
-     * 16 returned "pong". Override with `models.text.smartest`.
+     * `@cf/deepseek-ai/deepseek-v4.1-flash-1017` was the default in 1.3.1
+     * and 1.3.2. The catalog lists it for retirement on 2026-12-28. This id
+     * is the newer snapshot, with no retirement date. On 2026-12-22 it
+     * answered a one-word prompt and completed a tool call. Override with
+     * `models.text.smartest`.
      */
     public function smartestTextModel(): string
     {
-        return $this->config['models']['text']['smartest'] ?? '@cf/deepseek-ai/deepseek-v4.1-flash-1017';
+        return $this->config['models']['text']['smartest'] ?? '@cf/deepseek-ai/deepseek-v4.1-flash-1214';
     }
 
     public function defaultEmbeddingsModel(): string

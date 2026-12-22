@@ -68,7 +68,7 @@ class WorkersAiClassificationGateway implements ClassificationGateway
         if (! ClefModel::is($model)) {
             throw new InvalidArgumentException(
                 "Workers AI classification uses Clef. '{$model}' is not a Clef model. "
-                .'Use @cf/cloudflare/clef, @cf/cloudflare/clef-flash or @cf/cloudflare/clef-omni, '
+                .'Use @cf/cloudflare/clef, @cf/cloudflare/clef-2, @cf/cloudflare/clef-flash or @cf/cloudflare/clef-omni, '
                 .'or set models.classification.default.'
             );
         }

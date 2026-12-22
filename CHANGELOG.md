@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- **`#[UseCheapestModel]` pointed at a retired model.** `cheapestTextModel()` defaulted to `@cf/meta/llama-3.2-3b-instruct`. A direct run on 2026-12-22 returned HTTP 410, so every call that used the default failed. The default is now `@cf/zai-org/glm-4.7-flash`, the cheapest catalog model that calls tools. On 2026-12-22 it answered a one-word prompt and completed a tool call. It reasons before it answers, so a small token cap can leave `content` empty. Override with `models.text.cheapest`.
+- **`#[UseSmartestModel]` pointed at a model listed for retirement.** The catalog lists `@cf/deepseek-ai/deepseek-v4.1-flash-1017` for retirement on 2026-12-28. The default is now `@cf/deepseek-ai/deepseek-v4.1-flash-1214`, the newer snapshot, with no retirement date. On 2026-12-22 it answered a one-word prompt and completed a tool call.
+
+### Added
+
+- **Clef 2.** Classification accepts `@cf/cloudflare/clef-2` and sends the `clef-2` body selector. Before, the package rejected it as "not a Clef model". The default stays `@cf/cloudflare/clef`. Measured 2026-12-22: Clef 2 answered with the same request shape, at the same price as `clef`.
+
+### Changed
+
+- **Live tests use current models.** They used `@cf/meta/llama-3.2-3b-instruct`, which now returns HTTP 410.
+
 ## [1.3.2] - 2026-12-16
 
 ### Fixed

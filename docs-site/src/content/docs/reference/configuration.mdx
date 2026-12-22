@@ -51,8 +51,8 @@ The package doesn't read these variables itself. Each one takes effect only when
         'models' => [
             'text' => [
                 'default'  => '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
-                'cheapest' => '@cf/meta/llama-3.2-3b-instruct',
-                'smartest' => '@cf/deepseek-ai/deepseek-v4.1-flash-1017',
+                'cheapest' => '@cf/zai-org/glm-4.7-flash',
+                'smartest' => '@cf/deepseek-ai/deepseek-v4.1-flash-1214',
             ],
             'embeddings' => [
                 'default'    => '@cf/baai/bge-large-en-v1.5',
@@ -106,8 +106,8 @@ The package picks the endpoint from the first of these that is set: `url`, then 
 | `reasoning_effort` | string or null | `null` | `low`, `medium` or `high`. Other values throw `InvalidArgumentException`. |
 | `structured_output_retries` | int | `2` | Times the package re-asks for schema-valid output. `0` turns it off. |
 | `models.text.default` | string | `@cf/meta/llama-3.3-70b-instruct-fp8-fast` | Default text model. |
-| `models.text.cheapest` | string | `@cf/meta/llama-3.2-3b-instruct` | Model for `#[UseCheapestModel]`. The catalog marks this id deprecated as of 2026-11-20. A direct run on 2026-12-16 still returned HTTP 200. |
-| `models.text.smartest` | string | `@cf/deepseek-ai/deepseek-v4.1-flash-1017` | Model for `#[UseSmartestModel]`. |
+| `models.text.cheapest` | string | `@cf/zai-org/glm-4.7-flash` | Model for `#[UseCheapestModel]`. |
+| `models.text.smartest` | string | `@cf/deepseek-ai/deepseek-v4.1-flash-1214` | Model for `#[UseSmartestModel]`. |
 | `models.embeddings.default` | string | `@cf/baai/bge-large-en-v1.5` | Default embedding model. |
 | `models.embeddings.dimensions` | int | `1024` | Dimensions reported to Laravel AI. Not sent to Cloudflare. |
 | `models.classification.default` | string | `@cf/cloudflare/clef` | Clef model for `Classification::of()->classify()` when the call names none. Needs `laravel/ai` 1.0 or later. |

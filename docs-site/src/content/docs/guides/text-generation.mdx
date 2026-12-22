@@ -46,10 +46,10 @@ The package uses these models when you name none:
 | Role | Default model | Config key |
 | --- | --- | --- |
 | Default | `@cf/meta/llama-3.3-70b-instruct-fp8-fast` | `models.text.default` |
-| `#[UseCheapestModel]` | `@cf/meta/llama-3.2-3b-instruct` | `models.text.cheapest` |
-| `#[UseSmartestModel]` | `@cf/deepseek-ai/deepseek-v4.1-flash-1017` | `models.text.smartest` |
+| `#[UseCheapestModel]` | `@cf/zai-org/glm-4.7-flash` | `models.text.cheapest` |
+| `#[UseSmartestModel]` | `@cf/deepseek-ai/deepseek-v4.1-flash-1214` | `models.text.smartest` |
 
-The catalog marks `@cf/meta/llama-3.2-3b-instruct` deprecated as of 2026-11-20. A direct run on 2026-12-16 still returned HTTP 200, so it stays the cheapest default. `@cf/moonshotai/kimi-k2.6` returned HTTP 410, error 5028, the same day. `#[UseSmartestModel]` now uses `@cf/deepseek-ai/deepseek-v4.1-flash-1017`. See [Models](/guides/models/).
+`@cf/meta/llama-3.2-3b-instruct` returned HTTP 410 on 2026-12-22, so `#[UseCheapestModel]` now uses `@cf/zai-org/glm-4.7-flash`. The catalog lists `@cf/deepseek-ai/deepseek-v4.1-flash-1017` for retirement on 2026-12-28, so `#[UseSmartestModel]` now uses the newer `-1214` snapshot. See [Models](/guides/models/).
 
 To pick a model for one call, pass `model:`. For a whole agent, add `#[Model('@cf/...')]`. To change the defaults, use the config keys above. See [Models](/guides/models/).
 

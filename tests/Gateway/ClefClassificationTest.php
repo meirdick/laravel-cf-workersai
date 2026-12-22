@@ -170,6 +170,17 @@ test('a workers-ai prefix on the model is stripped, not sent', function () {
         && $request->data()['model'] === 'clef-omni');
 });
 
+test('clef-2 sends its own body selector', function () {
+    Http::fake(['api.cloudflare.com/*' => Http::response(clefResponse())]);
+
+    Classification::of('A ticket.')
+        ->question('urgent', new Boolean('Urgent?'))
+        ->classify(provider: 'workers-ai', model: '@cf/cloudflare/clef-2');
+
+    Http::assertSent(fn (Request $request): bool => $request->url() === 'https://api.cloudflare.com/client/v4/accounts/acct123/ai/run/@cf/cloudflare/clef-2'
+        && $request->data()['model'] === 'clef-2');
+});
+
 test('images go in the images field, not inside the state', function () {
     if ((new ReflectionMethod(Classification::class, 'of'))->getNumberOfParameters() < 2) {
         $this->markTestSkipped('Classification attachments arrived after laravel/ai 1.0.');
