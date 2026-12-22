@@ -136,7 +136,7 @@ describe('gateway id header on the direct API', function () {
     });
 
     test('a Workers AI text model answers with one token', function () {
-        $response = agent('Reply with one word.')->prompt('Say pong.', provider: 'workers-ai', model: '@cf/meta/llama-3.2-3b-instruct');
+        $response = agent('Reply with one word.')->prompt('Say pong.', provider: 'workers-ai', model: '@cf/zai-org/glm-4.7-flash');
 
         expect($response->text)->not->toBeEmpty();
     })->skip(fn () => e2eCredentials() === null || ! env('WORKERS_AI_E2E_GATEWAY'), 'Set WORKERS_AI_E2E_GATEWAY.');
@@ -150,7 +150,7 @@ describe('other live model behavior', function () {
             $this->markTestSkipped('Classification arrived in laravel/ai 1.0.');
         }
 
-        foreach (['@cf/cloudflare/clef', '@cf/cloudflare/clef-flash', '@cf/cloudflare/clef-omni'] as $model) {
+        foreach (['@cf/cloudflare/clef', '@cf/cloudflare/clef-2', '@cf/cloudflare/clef-flash', '@cf/cloudflare/clef-omni'] as $model) {
             $response = Classification::of('Checkout is down for every customer.')
                 ->question('urgent', new Boolean('Is this urgent?'))
                 ->classify(provider: 'workers-ai', model: $model);
@@ -199,7 +199,7 @@ describe('other live model behavior', function () {
             ->and($response['next']->steps())->toHaveCount(2)
             ->and((int) $response['trial']->value())->toBe(14);
 
-        expect(fn () => Extraction::of('x')->field('a', new Text)->extract(model: '@cf/meta/llama-3.2-3b-instruct'))
+        expect(fn () => Extraction::of('x')->field('a', new Text)->extract(model: '@cf/zai-org/glm-4.7-flash'))
             ->toThrow(InvalidArgumentException::class);
     })->skip(fn () => e2eCredentials() === null, 'Set WORKERS_AI_E2E_TOKEN and WORKERS_AI_E2E_ACCOUNT.');
 });

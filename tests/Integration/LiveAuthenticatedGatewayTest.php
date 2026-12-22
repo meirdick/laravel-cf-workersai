@@ -19,7 +19,7 @@ use function Laravel\Ai\agent;
 | Gateway on, and WORKERS_AI_E2E_GATEWAY_TOKEN to its token.
 */
 
-const AUTH_TEXT_MODEL = '@cf/meta/llama-3.2-3b-instruct';
+const AUTH_TEXT_MODEL = '@cf/zai-org/glm-4.7-flash';
 
 $noAuthGateway = fn () => e2eCredentials() === null || ! getenv('WORKERS_AI_E2E_AUTH_GATEWAY') || ! getenv('WORKERS_AI_E2E_GATEWAY_TOKEN');
 
